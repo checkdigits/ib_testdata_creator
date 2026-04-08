@@ -1,0 +1,1858 @@
+
+/**********************************************************************
+ * InterBase Test Data Script
+ * Generated : 2026-04-08T21:16:54.216Z
+ * Customers  : 50
+ * Generator  : https://fakerjs.dev/
+ * NOTE       : All data is synthetic. No real persons or
+ *              payment details are represented.
+ **********************************************************************/
+
+/* SET SQL DIALECT 3; */
+
+/* ------------------------------------------------------------------ */
+/* DDL — Drop existing objects (safe re-run)                          */
+/* ------------------------------------------------------------------ */
+
+/* Suppress errors if tables do not yet exist */
+
+/* 
+DROP TABLE PURCHASE_DETAIL;
+DROP TABLE CUSTOMER;
+DROP GENERATOR GEN_CUSTOMER_ID;
+DROP GENERATOR GEN_PURCHASE_ID;
+
+
+*/
+
+SET TERM ^ ;
+
+
+/* ------------------------------------------------------------------ */
+/* Generators (Sequences)                                             */
+/* ------------------------------------------------------------------ */
+
+CREATE GENERATOR GEN_CUSTOMER_ID;
+SET GENERATOR GEN_CUSTOMER_ID TO 0;
+
+CREATE GENERATOR GEN_PURCHASE_ID;
+SET GENERATOR GEN_PURCHASE_ID TO 0;
+
+/* ------------------------------------------------------------------ */
+/* Table: CUSTOMER                                                    */
+/* ------------------------------------------------------------------ */
+
+CREATE TABLE CUSTOMER (
+  CUSTOMER_ID          INTEGER       NOT NULL,
+  COMPANY_NAME         VARCHAR(120),
+  FIRST_NAME           VARCHAR(60)   NOT NULL,
+  LAST_NAME            VARCHAR(60)   NOT NULL,
+  EMAIL                VARCHAR(120)  NOT NULL,
+  PHONE                VARCHAR(30),
+  INDUSTRY             VARCHAR(50),
+  STATUS               VARCHAR(15)   DEFAULT 'ACTIVE',
+  /* Delivery address */
+  DEL_STREET           VARCHAR(100),
+  DEL_CITY             VARCHAR(60),
+  DEL_STATE            VARCHAR(60),
+  DEL_POSTCODE         VARCHAR(20),
+  DEL_COUNTRY          VARCHAR(60),
+  /* Billing address */
+  BILL_STREET          VARCHAR(100),
+  BILL_CITY            VARCHAR(60),
+  BILL_STATE           VARCHAR(60),
+  BILL_POSTCODE        VARCHAR(20),
+  BILL_COUNTRY         VARCHAR(60),
+  /* Billing / payment details */
+  PAYMENT_TERMS        VARCHAR(10),
+  CARD_TYPE            VARCHAR(12),
+  CARD_MASKED          VARCHAR(25),    /* XXXX-XXXX-XXXX-1234 format */
+  CARD_EXPIRY          VARCHAR(7),     /* MM/YYYY */
+  CREDIT_LIMIT         NUMERIC(12,2),
+  ACCOUNT_BALANCE      NUMERIC(12,2)   DEFAULT 0.00,
+  /* CRM fields */
+  DATE_REGISTERED      DATE          NOT NULL,
+  DATE_FIRST_PURCHASE  DATE,           /* NULL = never purchased */
+  DATE_LAST_PURCHASE   DATE,
+  SATISFACTION_RATING  SMALLINT,       /* 1–5; NULL if never rated */
+  NOTES                VARCHAR(500),
+  CONSTRAINT PK_CUSTOMER PRIMARY KEY (CUSTOMER_ID)
+);
+
+/* ------------------------------------------------------------------ */
+/* Table: PURCHASE_DETAIL                                             */
+/* ------------------------------------------------------------------ */
+
+CREATE TABLE PURCHASE_DETAIL (
+  PURCHASE_ID          INTEGER       NOT NULL,
+  CUSTOMER_ID          INTEGER       NOT NULL,
+  PURCHASE_DATE        DATE          NOT NULL,
+  PRODUCT_NAME         VARCHAR(120)  NOT NULL,
+  QUANTITY             SMALLINT      DEFAULT 1,
+  UNIT_PRICE           NUMERIC(12,2) NOT NULL,
+  DISCOUNT_PCT         NUMERIC(5,2)  DEFAULT 0.00,
+  LINE_TOTAL           COMPUTED BY (QUANTITY * UNIT_PRICE * (1.00 - DISCOUNT_PCT / 100.00)),
+  INVOICE_REF          VARCHAR(20),
+  PO_NUMBER            VARCHAR(30),
+  DELIVERY_STATUS      VARCHAR(20)   DEFAULT 'DELIVERED',
+  CONSTRAINT PK_PURCHASE PRIMARY KEY (PURCHASE_ID),
+  CONSTRAINT FK_PURCHASE_CUSTOMER FOREIGN KEY (CUSTOMER_ID)
+    REFERENCES CUSTOMER (CUSTOMER_ID)
+);
+
+/* ------------------------------------------------------------------ */
+/* Triggers                                                           */
+/* ------------------------------------------------------------------ */
+
+CREATE TRIGGER BI_CUSTOMER FOR CUSTOMER
+ACTIVE BEFORE INSERT POSITION 0
+AS BEGIN
+  IF (NEW.CUSTOMER_ID IS NULL) THEN
+    NEW.CUSTOMER_ID = GEN_ID(GEN_CUSTOMER_ID, 1);
+END
+
+CREATE TRIGGER BI_PURCHASE FOR PURCHASE_DETAIL
+ACTIVE BEFORE INSERT POSITION 0
+AS BEGIN
+  IF (NEW.PURCHASE_ID IS NULL) THEN
+    NEW.PURCHASE_ID = GEN_ID(GEN_PURCHASE_ID, 1);
+END^
+
+SET TERM ; ^
+
+/* ------------------------------------------------------------------ */
+/* Data — CUSTOMER                                                    */
+/* ------------------------------------------------------------------ */
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  1, 'Treutel Group', 'Veda', 'Gibson', 'veda_gibson@silver-transom.name', '(451) 456-6146', 'Education', 'PROSPECT',
+  '9401 Broadway Avenue', 'Elsacester', 'Minnesota', '95802', 'United States',
+  '9401 Broadway Avenue', 'Elsacester', 'Minnesota', '95802', 'United States',
+  'NET14', 'AMEX', 'XXXX-XXXX-XXXX-9878', '06/2027', 66821.43, 33167.48,
+  '26-FEB-2020', '06-MAR-2020', '28-OCT-2021', 4, 'Audax trans tondeo verbum audeo solum adulescens paulatim tendo amor asperiores pecto tepesco.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  2, 'Friesen LLC', 'Wilma', 'Toy', 'wilma_toy@sorrowful-technologist.name', '(425) 732-5530', 'Government', 'INACTIVE',
+  '8455 Harmon Fall', 'Mellietown', 'Nevada', '42626', 'United States',
+  '8455 Harmon Fall', 'Mellietown', 'Nevada', '42626', 'United States',
+  'NET14', 'VISA', 'XXXX-XXXX-XXXX-2899', '06/2029', 47521.81, 3869.58,
+  '10-MAR-2015', NULL, NULL, NULL, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  3, 'Watsica Group', 'Kirk', 'Fay', 'kirk_fay29@perfumed-rim.net', '(429) 623-7843', 'Finance', 'PROSPECT',
+  '76264 Sydney Garden', 'Abshirecester', 'Tennessee', '67117-9493', 'United States',
+  '76264 Sydney Garden', 'Abshirecester', 'Tennessee', '67117-9493', 'United States',
+  'NET14', 'AMEX', 'XXXX-XXXX-XXXX-1654', '01/2029', 64855.37, 38390.76,
+  '29-NOV-2022', '05-APR-2025', '18-DEC-2025', 5, 'Contra ipsum apparatus tantum contego patria vespillo communis vetus talus subseco ex totam adversus odio.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  4, 'Stoltenberg, Russel and Howe', 'Brycen', 'Weissnat', 'brycen.weissnat12@interesting-meatloaf.com', '(419) 530-8336', 'Education', 'ACTIVE',
+  '829 Emard Points', 'Breitenbergberg', 'Washington', '35895', 'United States',
+  '829 Emard Points', 'Breitenbergberg', 'Washington', '35895', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-9834', '01/2029', 127291.33, 20353.58,
+  '02-OCT-2020', '05-MAR-2026', '14-MAR-2026', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  5, 'Macejkovic and Sons', 'Brice', 'Bechtelar', 'brice_bechtelar@unimportant-leading.name', '(283) 821-8990', 'Healthcare', 'ACTIVE',
+  '5753 Lockman Views', 'Satterfieldfort', 'Mississippi', '75227-0404', 'United States',
+  '5753 Lockman Views', 'Satterfieldfort', 'Mississippi', '75227-0404', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-3474', '08/2025', 71583.52, 31182.30,
+  '04-OCT-2018', '13-AUG-2021', '31-AUG-2022', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  6, 'Runolfsdottir - Carter', 'Darian', 'Zboncak', 'darian.zboncak59@triangular-alert.info', '(380) 664-3742', 'Construction', 'SUSPENDED',
+  '483 Schowalter Ville', 'Willyfurt', 'New Mexico', '93531-4733', 'United States',
+  '483 Schowalter Ville', 'Willyfurt', 'New Mexico', '93531-4733', 'United States',
+  'COD', 'DISCOVER', 'XXXX-XXXX-XXXX-8933', '06/2029', 41527.08, 2297.22,
+  '25-APR-2019', '07-NOV-2019', '14-JUN-2020', 4, 'Calco totidem adimpleo cur bestia deripio tabernus.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  7, 'Koepp - Bergstrom', 'Teagan', 'Christiansen', 'teagan_christiansen97@busy-bowler.name', '(725) 218-8521', 'Healthcare', 'ACTIVE',
+  '8427 Celestine Locks', 'Joworth', 'Maryland', '66171-2211', 'United States',
+  '8427 Celestine Locks', 'Joworth', 'Maryland', '66171-2211', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-2716', '05/2029', 144656.55, 41792.85,
+  '26-MAR-2022', '21-JAN-2023', '27-SEP-2023', 4, 'Summopere damno tertius terra vinco calamitas canonicus cattus strues voluptatum taedium aptus acer cura creptio.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  8, 'Steuber, Buckridge and Schamberger', 'Casey', 'Breitenberg', 'casey_breitenberg76@livid-premium.com', '(277) 942-3822', 'Legal', 'SUSPENDED',
+  '511 Forest Road', 'Lake Brisa', 'Hawaii', '98968', 'United States',
+  '132 Amya Garden', 'West Eliseo', 'Maryland', '81666-5945', 'United States',
+  'NET30', 'MASTERCARD', 'XXXX-XXXX-XXXX-1314', '01/2027', 85590.89, 6886.02,
+  '01-MAY-2019', '30-JAN-2026', '31-MAR-2026', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  9, NULL, 'Adolphus', 'Tremblay', 'adolphus_tremblay@well-lit-underpants.net', '(210) 221-6746', 'Legal', 'PROSPECT',
+  '117 Jacobi Manor', 'East Kayleeshire', 'Texas', '28518', 'United States',
+  '117 Jacobi Manor', 'East Kayleeshire', 'Texas', '28518', 'United States',
+  'NET14', 'VISA', 'XXXX-XXXX-XXXX-0847', '08/2026', 95082.14, 51551.54,
+  '02-SEP-2024', '27-SEP-2025', '22-FEB-2026', 5, 'Solium chirographum solus tripudio decretum voluptatem bis adfectus crinis cernuus delectatio vereor.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  10, 'Harris and Sons', 'Ezra', 'Abbott', 'ezra.abbott@both-planula.biz', '(644) 646-8000', 'Legal', 'ACTIVE',
+  '792 Stehr Ville', 'Rempelshire', 'New Hampshire', '95515', 'United States',
+  '792 Stehr Ville', 'Rempelshire', 'New Hampshire', '95515', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-3254', '04/2025', 126628.50, 66463.86,
+  '04-AUG-2020', '22-NOV-2022', '13-NOV-2024', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  11, NULL, 'Keon', 'Barton', 'keon_barton69@tidy-representation.info', '(266) 491-6055', 'Telecommunications', 'ACTIVE',
+  '1236 Mante Alley', 'Margaritashire', 'Washington', '03045', 'United States',
+  '2551 Bayer Lodge', 'Port Stephenboro', 'Maryland', '35034', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-5601', '01/2026', 120582.40, 12041.14,
+  '24-OCT-2021', '27-NOV-2021', '24-JAN-2026', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  12, NULL, 'Ozella', 'Kunze', 'ozella.kunze@cute-championship.info', '(960) 553-2764', 'Manufacturing', 'ACTIVE',
+  '54845 Lorena Falls', 'Lesleystad', 'Montana', '46624', 'United States',
+  '54845 Lorena Falls', 'Lesleystad', 'Montana', '46624', 'United States',
+  'NET60', 'VISA', 'XXXX-XXXX-XXXX-9720', '12/2025', 32239.72, 7612.85,
+  '24-APR-2022', '18-JUN-2025', '30-MAR-2026', 4, 'Varietas decipio sit degero pecto curis laudantium tolero aspicio tenus torqueo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  13, NULL, 'Julio', 'Hane', 'julio.hane@wrathful-newsprint.net', '(905) 946-5618', 'Manufacturing', 'ACTIVE',
+  '61536 Main Avenue', 'Kinghaven', 'Mississippi', '69096', 'United States',
+  '61536 Main Avenue', 'Kinghaven', 'Mississippi', '69096', 'United States',
+  'NET60', 'AMEX', 'XXXX-XXXX-XXXX-2301', '08/2027', 10208.45, 5833.61,
+  '10-MAR-2026', '17-MAR-2026', '25-MAR-2026', 1, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  14, 'Bartoletti and Sons', 'Oswald', 'Sawayn', 'oswald_sawayn87@milky-printer.biz', '(864) 891-5066', 'Construction', 'INACTIVE',
+  '524 N Broadway Street', 'West Cullenfort', 'Colorado', '00316-7386', 'United States',
+  '524 N Broadway Street', 'West Cullenfort', 'Colorado', '00316-7386', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-3867', '12/2027', 117675.53, 61597.91,
+  '28-JAN-2016', '22-JAN-2024', '26-NOV-2024', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  15, 'Schuppe, Bergnaum and Bernhard', 'Dakota', 'Bechtelar', 'dakota.bechtelar70@forsaken-equal.info', '(281) 843-5684', 'Retail', 'PROSPECT',
+  '3369 Old State Road', 'Fort Immanuelstead', 'Mississippi', '88394-6738', 'United States',
+  '68364 S Bridge Street', 'East Auroreworth', 'New Hampshire', '74409', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-3629', '08/2027', 138127.25, 2964.77,
+  '01-JUL-2020', '23-NOV-2025', '16-FEB-2026', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  16, NULL, 'Francisca', 'Zboncak', 'francisca.zboncak21@closed-millet.name', '(454) 738-4708', 'Education', 'ACTIVE',
+  '1646 E Walnut Street', 'Watsicaworth', 'South Carolina', '83480', 'United States',
+  '1646 E Walnut Street', 'Watsicaworth', 'South Carolina', '83480', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-4624', '08/2028', 136767.32, 30628.19,
+  '15-OCT-2015', '27-AUG-2019', '17-NOV-2019', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  17, 'Sauer, Purdy and Dicki', 'Kirsten', 'Murray', 'kirsten.murray@sparse-cappelletti.com', '(809) 592-9290', 'Manufacturing', 'PROSPECT',
+  '4717 N Pine Street', 'Kulasville', 'Virginia', '10132', 'United States',
+  '4717 N Pine Street', 'Kulasville', 'Virginia', '10132', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-9249', '01/2028', 120083.11, 52805.48,
+  '07-NOV-2015', NULL, NULL, NULL, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  18, 'Jacobson, Mayer and Rosenbaum', 'Wendy', 'Abernathy', 'wendy.abernathy@forceful-nudge.com', '(608) 959-1903', 'Logistics', 'ACTIVE',
+  '863 Oberbrunner Shores', 'Lake Greyson', 'Kentucky', '34635-2548', 'United States',
+  '863 Oberbrunner Shores', 'Lake Greyson', 'Kentucky', '34635-2548', 'United States',
+  'PREPAID', 'VISA', 'XXXX-XXXX-XXXX-6724', '10/2028', 94454.13, 34647.97,
+  '02-MAR-2018', '10-AUG-2019', '25-JUL-2024', 4, 'Suus terga complectus avaritia caute alienus.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  19, 'Jacobson Group', 'Tod', 'Simonis', 'tod_simonis72@meaty-hydrolyze.org', '(560) 460-3843', 'Hospitality', 'INACTIVE',
+  '50097 Lindgren Parkway', 'Pleasanton', 'Kansas', '48320-8701', 'United States',
+  '4815 Andres Forge', 'Brookeside', 'Alaska', '70967', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-9592', '03/2026', 73469.45, 23071.21,
+  '14-DEC-2019', '09-OCT-2023', '16-MAR-2026', 4, 'Dolores versus demum deleniti peior sustineo demens debilito audeo votum deporto.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  20, 'Hilll - Kohler', 'Ephraim', 'Grant', 'ephraim.grant@tasty-deployment.com', '(592) 739-7356', 'Finance', 'ACTIVE',
+  '1761 E 4th Street', 'West Brandonland', 'Massachusetts', '08989-1715', 'United States',
+  '456 Jakayla Crescent', 'Sincereside', 'Minnesota', '55736', 'United States',
+  'NET60', 'VISA', 'XXXX-XXXX-XXXX-7509', '01/2025', 9781.91, 4737.96,
+  '30-APR-2018', '11-SEP-2024', '13-OCT-2025', 2, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  21, 'Muller, Harvey and Luettgen', 'Elvis', 'Gleason', 'elvis.gleason@harmful-shore.org', '(857) 639-0651', 'Technology', 'ACTIVE',
+  '9198 Kestrel Close', 'Nikolausborough', 'Tennessee', '29302', 'United States',
+  '9198 Kestrel Close', 'Nikolausborough', 'Tennessee', '29302', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-6662', '02/2028', 145156.98, 58242.30,
+  '23-DEC-2015', '29-AUG-2020', '30-SEP-2023', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  22, NULL, 'Daryl', 'Stokes', 'daryl.stokes@dead-juggernaut.name', '(794) 623-9889', 'Government', 'ACTIVE',
+  '42180 Mia Court', 'Lake Caterina', 'Montana', '45586-6951', 'United States',
+  '52431 Bergstrom Corners', 'Bartonside', 'North Carolina', '54785', 'United States',
+  'PREPAID', 'AMEX', 'XXXX-XXXX-XXXX-1000', '10/2029', 130589.79, 21969.93,
+  '21-APR-2016', '12-MAR-2023', '16-JUL-2025', 4, 'Sapiente auxilium arbustum corrigo ustulo sodalitas carmen derideo vulticulus vox.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  23, NULL, 'Justice', 'Sauer', 'justice.sauer@spherical-gripper.name', '(805) 393-6697', 'Retail', 'ACTIVE',
+  '9618 Gavin Turnpike', 'Nicholausberg', 'Arkansas', '85767-7715', 'United States',
+  '98978 Grange Road', 'Cloydfield', 'Virginia', '83724', 'United States',
+  'COD', 'DISCOVER', 'XXXX-XXXX-XXXX-3224', '12/2026', 142710.71, 84564.36,
+  '22-MAR-2015', '26-SEP-2016', '27-JAN-2023', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  24, 'Zieme - Glover', 'Buddy', 'Stiedemann', 'buddy.stiedemann89@negative-bungalow.net', '(722) 963-6019', 'Retail', 'ACTIVE',
+  '5587 Delphine Villages', 'West Tiffanyhaven', 'Kentucky', '72614', 'United States',
+  '5031 S Union Street', 'Raleigh', 'South Dakota', '17562-5996', 'United States',
+  'NET60', 'MASTERCARD', 'XXXX-XXXX-XXXX-4781', '11/2029', 99531.23, 7634.21,
+  '20-MAR-2024', '06-FEB-2026', '26-FEB-2026', 4, 'Vinco verbum suus defluo quidem tenetur denego tantum ascisco a.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  25, 'Effertz - Jacobs', 'Edgar', 'Cruickshank', 'edgar_cruickshank27@milky-nougat.com', '(210) 584-0331', 'Media', 'ACTIVE',
+  '74232 Maple Avenue', 'San Ramon', 'Tennessee', '42869', 'United States',
+  '74232 Maple Avenue', 'San Ramon', 'Tennessee', '42869', 'United States',
+  'COD', 'MASTERCARD', 'XXXX-XXXX-XXXX-0305', '10/2028', 114154.12, 40515.32,
+  '11-AUG-2016', '11-AUG-2025', '04-DEC-2025', 1, 'Suggero crudelis stillicidium vinum verumtamen volup audacia copia curiositas conqueror bellum cursim recusandae.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  26, 'Buckridge, Shanahan and Douglas', 'Casandra', 'Ruecker', 'casandra.ruecker34@strange-archaeology.com', '(530) 514-4548', 'Insurance', 'SUSPENDED',
+  '3220 Jaiden Ford', 'Jaidahaven', 'Montana', '06465', 'United States',
+  '3220 Jaiden Ford', 'Jaidahaven', 'Montana', '06465', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-3097', '10/2027', 69631.08, 13782.05,
+  '12-MAR-2018', '12-NOV-2025', '28-DEC-2025', 5, 'Verbera turba complectus rem versus officia curis.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  27, NULL, 'Laurie', 'Hickle', 'laurie_hickle73@mild-slide.net', '(512) 599-5662', 'Energy', 'PROSPECT',
+  '1302 Kihn Plain', 'Silver Spring', 'New Jersey', '54183', 'United States',
+  '1302 Kihn Plain', 'Silver Spring', 'New Jersey', '54183', 'United States',
+  'NET14', 'MASTERCARD', 'XXXX-XXXX-XXXX-4371', '06/2026', 34707.23, 4848.20,
+  '27-JAN-2016', NULL, NULL, NULL, 'Statim tener tutis ascisco absconditus.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  28, 'Huel - Howell', 'Khalil', 'Macejkovic', 'khalil.macejkovic@married-creator.org', '(307) 307-3738', 'Education', 'PROSPECT',
+  '120 Sheldon Gardens', 'West Lessieside', 'Maine', '36762-5764', 'United States',
+  '120 Sheldon Gardens', 'West Lessieside', 'Maine', '36762-5764', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-3248', '09/2027', 111183.20, 31866.15,
+  '03-MAY-2016', '25-JAN-2025', '21-AUG-2025', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  29, 'Kutch, Schinner and Gorczany', 'Bonnie', 'Williamson', 'bonnie_williamson78@unlucky-trolley.biz', '(296) 391-1767', 'Government', 'ACTIVE',
+  '238 E Oak Street', 'East Jessikaview', 'Tennessee', '34061-4553', 'United States',
+  '238 E Oak Street', 'East Jessikaview', 'Tennessee', '34061-4553', 'United States',
+  'NET14', 'VISA', 'XXXX-XXXX-XXXX-7270', '08/2029', 144824.88, 64073.66,
+  '03-AUG-2021', '30-JUL-2023', '14-MAY-2024', 2, 'In alter sto abundans tabella adhuc averto apud caste conatus color uxor basium amita suppellex.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  30, 'O''Conner LLC', 'Justyn', 'Kovacek', 'justyn_kovacek@delirious-grass.net', '(512) 810-2275', 'Hospitality', 'SUSPENDED',
+  '3433 Abel Summit', 'Bell Gardens', 'Wyoming', '50754-1544', 'United States',
+  '3433 Abel Summit', 'Bell Gardens', 'Wyoming', '50754-1544', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-8503', '04/2026', 10424.06, 5345.96,
+  '02-JAN-2018', '19-JAN-2022', '10-NOV-2023', 4, 'Copia adulescens chirographum abduco desidero adnuo amplus talis astrum.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  31, NULL, 'Jace', 'Homenick', 'jace_homenick@proud-exploration.name', '(372) 644-5496', 'Legal', 'PROSPECT',
+  '159 Dedrick Courts', 'Rancho Cucamonga', 'West Virginia', '92969', 'United States',
+  '159 Dedrick Courts', 'Rancho Cucamonga', 'West Virginia', '92969', 'United States',
+  'COD', 'VISA', 'XXXX-XXXX-XXXX-5783', '04/2027', 79963.76, 14204.22,
+  '29-OCT-2019', '05-FEB-2021', '08-MAR-2022', 5, 'Deduco conculco adipisci denego acerbitas aer varius stultus sperno decimus terror catena aggero.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  32, 'Mosciski, McKenzie and Jacobs', 'Colby', 'Reichel', 'colby_reichel@soggy-accelerator.name', '(965) 371-0530', 'Construction', 'ACTIVE',
+  '571 Joe Lodge', 'South Whittier', 'Kansas', '43238-0984', 'United States',
+  '571 Joe Lodge', 'South Whittier', 'Kansas', '43238-0984', 'United States',
+  'NET14', 'DISCOVER', 'XXXX-XXXX-XXXX-5618', '09/2027', 87436.10, 9901.77,
+  '24-OCT-2015', '19-JAN-2023', '27-FEB-2023', 4, 'Sortitus demoror decet crastinus ambulo audentia.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  33, NULL, 'Lenora', 'Goyette', 'lenora.goyette8@frugal-stir-fry.info', '(495) 674-6742', 'Healthcare', 'ACTIVE',
+  '73737 N Broadway Street', 'Wymanborough', 'Wyoming', '41413', 'United States',
+  '73737 N Broadway Street', 'Wymanborough', 'Wyoming', '41413', 'United States',
+  'NET30', 'MASTERCARD', 'XXXX-XXXX-XXXX-6200', '10/2029', 79770.44, 23114.95,
+  '04-MAR-2018', '13-MAY-2020', '28-AUG-2021', 4, 'Undique ater aliqua stips anser solum admiratio delectus despecto urbanus ambitus caries.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  34, 'Turcotte - Cremin', 'Adeline', 'Frami', 'adeline.frami@enchanted-bench.info', '(968) 733-6526', 'Technology', 'ACTIVE',
+  '306 New Road', 'West Gerard', 'New York', '95045-2297', 'United States',
+  '306 New Road', 'West Gerard', 'New York', '95045-2297', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-5158', '07/2026', 23643.18, 3413.05,
+  '16-OCT-2021', '22-JAN-2024', '26-JUL-2025', 3, 'Patruus vapulus valeo adfectus adamo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  35, NULL, 'Shaun', 'Connelly', 'shaun.connelly92@tender-approach.org', '(512) 978-2625', 'Logistics', 'INACTIVE',
+  '4633 Ursula Rest', 'Port Jessy', 'Alaska', '50497-1263', 'United States',
+  '4633 Ursula Rest', 'Port Jessy', 'Alaska', '50497-1263', 'United States',
+  'NET14', 'DISCOVER', 'XXXX-XXXX-XXXX-3896', '10/2027', 107377.58, 24150.96,
+  '28-JAN-2015', '18-MAR-2015', '23-SEP-2020', 1, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  36, 'Marks Inc', 'Geovany', 'Auer', 'geovany_auer85@content-programme.name', '(759) 531-7953', 'Finance', 'ACTIVE',
+  '4444 Mayer Lodge', 'North Miami Beach', 'Kentucky', '73519-9790', 'United States',
+  '4444 Mayer Lodge', 'North Miami Beach', 'Kentucky', '73519-9790', 'United States',
+  'NET60', 'VISA', 'XXXX-XXXX-XXXX-2623', '03/2028', 48942.30, 5610.13,
+  '04-JAN-2022', '22-JUL-2024', '10-DEC-2024', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  37, 'Waelchi and Sons', 'Kariane', 'Hirthe', 'kariane.hirthe51@innocent-marathon.info', '(851) 969-8691', 'Finance', 'ACTIVE',
+  '21726 Vince Brook', 'Pine Hills', 'Iowa', '21457', 'United States',
+  '21726 Vince Brook', 'Pine Hills', 'Iowa', '21457', 'United States',
+  'NET14', 'AMEX', 'XXXX-XXXX-XXXX-9885', '04/2026', 27132.80, 14629.36,
+  '05-MAR-2025', '07-MAY-2025', '16-MAR-2026', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  38, 'Heaney, Fisher and Carroll', 'Mohammad', 'Kautzer', 'mohammad.kautzer70@shady-saloon.info', '(455) 429-3979', 'Logistics', 'ACTIVE',
+  '9599 W South Street', 'Charlottesville', 'Alabama', '73095', 'United States',
+  '9599 W South Street', 'Charlottesville', 'Alabama', '73095', 'United States',
+  'PREPAID', 'MASTERCARD', 'XXXX-XXXX-XXXX-7144', '02/2027', 87465.54, 21341.74,
+  '21-APR-2021', '24-OCT-2022', '20-MAR-2024', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  39, NULL, 'Chester', 'Fritsch', 'chester_fritsch40@authorized-deed.info', '(217) 735-0855', 'Insurance', 'ACTIVE',
+  '5308 Maggio River', 'Friedrichburgh', 'Louisiana', '12325-0183', 'United States',
+  '875 Runte Avenue', 'Denaside', 'Idaho', '83297-1091', 'United States',
+  'NET14', 'AMEX', 'XXXX-XXXX-XXXX-1902', '03/2029', 144189.86, 299.94,
+  '30-SEP-2025', '19-DEC-2025', '17-JAN-2026', 4, 'Traho tutamen allatus vorax adulescens cubicularis acies trado ratione voco suggero officia sordeo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  40, NULL, 'Thomas', 'Hoppe', 'thomas_hoppe@worldly-dash.org', '(248) 500-6073', 'Energy', 'ACTIVE',
+  '1535 S State Street', 'Danville', 'North Dakota', '50799-9064', 'United States',
+  '1535 S State Street', 'Danville', 'North Dakota', '50799-9064', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-5515', '05/2026', 86168.61, 4939.36,
+  '26-JUL-2020', '21-OCT-2020', '08-MAY-2023', 3, 'Caste aer error vesica toties votum vindico aegrotatio.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  41, 'Bailey Inc', 'Sally', 'Ryan', 'sally_ryan@inexperienced-sauerkraut.biz', '(301) 970-7679', 'Retail', 'ACTIVE',
+  '167 The Limes', 'Coeur d''Alene', 'Montana', '87405-5527', 'United States',
+  '9788 Bernhard Shoal', 'Romagueraport', 'New Hampshire', '83364', 'United States',
+  'NET60', 'DISCOVER', 'XXXX-XXXX-XXXX-4609', '11/2029', 26926.86, 2624.97,
+  '07-MAY-2020', '17-MAR-2024', '24-SEP-2025', 4, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  42, 'Kassulke - Klocko', 'Oda', 'Hegmann', 'oda.hegmann21@nifty-hydrant.net', '(256) 288-1735', 'Retail', 'INACTIVE',
+  '1528 Hodkiewicz Haven', 'Lunahaven', 'Iowa', '53854', 'United States',
+  '1528 Hodkiewicz Haven', 'Lunahaven', 'Iowa', '53854', 'United States',
+  'PREPAID', 'AMEX', 'XXXX-XXXX-XXXX-3423', '05/2029', 14194.74, 2487.65,
+  '06-JUL-2018', '07-NOV-2023', '13-JUL-2024', 4, 'Tergeo tumultus tendo vae aiunt amaritudo armarium alii creptio.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  43, 'Turcotte - Emard', 'Aurelie', 'Feil', 'aurelie.feil@ashamed-flight.info', '(704) 720-3150', 'Media', 'INACTIVE',
+  '680 Lincoln Road', 'Kanecester', 'Vermont', '87795', 'United States',
+  '680 Lincoln Road', 'Kanecester', 'Vermont', '87795', 'United States',
+  'PREPAID', 'VISA', 'XXXX-XXXX-XXXX-5304', '04/2027', 65178.01, 33502.13,
+  '25-FEB-2017', '27-JUN-2025', '04-NOV-2025', 5, 'Commodo validus aut candidus artificiose.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  44, 'Powlowski - Dickinson', 'Foster', 'Orn', 'foster.orn7@curly-dime.com', '(329) 878-7452', 'Government', 'INACTIVE',
+  '8709 Wehner Unions', 'Pollichview', 'Missouri', '31344-9679', 'United States',
+  '8709 Wehner Unions', 'Pollichview', 'Missouri', '31344-9679', 'United States',
+  'COD', 'MASTERCARD', 'XXXX-XXXX-XXXX-6503', '04/2026', 68924.48, 18337.50,
+  '09-MAR-2023', '18-JUN-2025', '18-SEP-2025', 5, 'Depopulo teres voco aliqua ubi decerno volubilis denuncio decor animadverto vulticulus argumentum.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  45, 'Wilderman Inc', 'Shea', 'Cremin', 'shea.cremin@our-reservation.com', '(865) 809-6284', 'Hospitality', 'ACTIVE',
+  '8080 Wyman Gardens', 'Sarasota', 'Delaware', '79074-0908', 'United States',
+  '8080 Wyman Gardens', 'Sarasota', 'Delaware', '79074-0908', 'United States',
+  'NET14', 'MASTERCARD', 'XXXX-XXXX-XXXX-2934', '06/2025', 14085.53, 1658.17,
+  '17-OCT-2024', '06-JAN-2026', '10-FEB-2026', 3, 'Concido denique substantia coadunatio tantum celo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  46, NULL, 'Douglas', 'Rolfson', 'douglas.rolfson@ironclad-granny.com', '(274) 790-2861', 'Retail', 'ACTIVE',
+  '690 Terry Lake', 'Ladariusbury', 'Arkansas', '12027-1632', 'United States',
+  '690 Terry Lake', 'Ladariusbury', 'Arkansas', '12027-1632', 'United States',
+  'PREPAID', 'DISCOVER', 'XXXX-XXXX-XXXX-7347', '03/2027', 58681.37, 32117.02,
+  '09-JUN-2021', '11-JUL-2021', '19-JAN-2024', 5, 'Tumultus animus tripudio cognomen cursus barba acquiro stillicidium defessus adipiscor abundans communis creber.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  47, 'Jakubowski, Wilkinson and Walsh', 'Darren', 'McGlynn', 'darren_mcglynn@exhausted-perp.org', '(986) 675-2064', 'Finance', 'ACTIVE',
+  '6920 Eudora Course', 'Cedrickshire', 'Iowa', '97864', 'United States',
+  '6920 Eudora Course', 'Cedrickshire', 'Iowa', '97864', 'United States',
+  'NET30', 'MASTERCARD', 'XXXX-XXXX-XXXX-7391', '06/2025', 37794.92, 3776.33,
+  '20-JAN-2017', '04-NOV-2017', '18-JAN-2019', 1, 'Ancilla dapifer minus sollers apostolus custodia velociter harum cupiditate vorax denuncio unus tribuo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  48, NULL, 'Sheridan', 'Kuvalis', 'sheridan_kuvalis@thick-hunger.org', '(800) 272-8031', 'Healthcare', 'INACTIVE',
+  '3685 Eliane Track', 'Boston', 'Kentucky', '21299', 'United States',
+  '97883 Enola Vista', 'Port Michale', 'New York', '62739', 'United States',
+  'NET30', 'VISA', 'XXXX-XXXX-XXXX-5021', '10/2026', 79602.28, 7707.17,
+  '15-APR-2021', '17-SEP-2021', '17-SEP-2024', 4, 'Delinquo alius nisi pecco demens succedo carmen solvo nulla valetudo.'
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  49, 'Hackett - Hansen', 'Leatha', 'Ratke', 'leatha_ratke@nautical-collectivization.org', '(729) 508-2344', 'Logistics', 'ACTIVE',
+  '47162 Gonzalo Curve', 'San Luis Obispo', 'Kansas', '59697-4402', 'United States',
+  '47162 Gonzalo Curve', 'San Luis Obispo', 'Kansas', '59697-4402', 'United States',
+  'NET30', 'DISCOVER', 'XXXX-XXXX-XXXX-7343', '03/2026', 122368.89, 11287.35,
+  '28-FEB-2017', '12-JUL-2023', '20-APR-2024', 5, NULL
+);
+
+INSERT INTO CUSTOMER (
+  CUSTOMER_ID, COMPANY_NAME, FIRST_NAME, LAST_NAME, EMAIL, PHONE, INDUSTRY, STATUS,
+  DEL_STREET, DEL_CITY, DEL_STATE, DEL_POSTCODE, DEL_COUNTRY,
+  BILL_STREET, BILL_CITY, BILL_STATE, BILL_POSTCODE, BILL_COUNTRY,
+  PAYMENT_TERMS, CARD_TYPE, CARD_MASKED, CARD_EXPIRY, CREDIT_LIMIT, ACCOUNT_BALANCE,
+  DATE_REGISTERED, DATE_FIRST_PURCHASE, DATE_LAST_PURCHASE, SATISFACTION_RATING, NOTES
+) VALUES (
+  50, 'Waters - Gorczany', 'Concepcion', 'Koelpin', 'concepcion_koelpin54@handy-range.biz', '(434) 468-0397', 'Finance', 'ACTIVE',
+  '77618 Cross Street', 'Lindaborough', 'Idaho', '34432', 'United States',
+  '98012 Oakfield Road', 'Salinas', 'South Dakota', '80283-4765', 'United States',
+  'COD', 'MASTERCARD', 'XXXX-XXXX-XXXX-6853', '03/2025', 86302.77, 15012.03,
+  '26-AUG-2020', '29-SEP-2020', '09-MAY-2021', 4, NULL
+);
+
+/* ------------------------------------------------------------------ */
+/* Data — PURCHASE_DETAIL                                            */
+/* ------------------------------------------------------------------ */
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  1, 1, '14-APR-2021', 'Database Migration Toolkit',
+  3, 495.81, 0.00, 'INV-OUTKKPA7', 'PO-NDQ7WNU8JG', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  2, 1, '05-FEB-2023', 'Support & Maintenance Contract',
+  1, 458.10, 0.00, 'INV-YTP3VTH2', 'PO-GXMY11TUEX', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  3, 1, '19-NOV-2023', 'Developer Seat License',
+  3, 606.10, 12.26, 'INV-G5L8B2GG', 'PO-TPNHKEVIYK', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  4, 1, '15-SEP-2025', 'Professional Services Day Rate',
+  3, 955.16, 0.00, 'INV-AINBIHHN', 'PO-ELOZCBU6UA', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  5, 1, '18-OCT-2024', 'Training Course Bundle',
+  3, 427.50, 14.14, 'INV-JRIDEKVD', 'PO-TKNEOWF660', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  6, 3, '12-OCT-2025', 'Legacy Migration Assessment',
+  8, 971.32, 14.42, 'INV-QQOKAAK1', 'PO-UXGBLVQK3X', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  7, 3, '28-MAY-2025', 'Legacy Migration Assessment',
+  5, 974.05, 0.00, 'INV-3OZBF3Q3', 'PO-1VZE1N2P27', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  8, 3, '30-SEP-2025', 'Training Course Bundle',
+  5, 388.71, 0.00, 'INV-2FSNGXMB', 'PO-15BSTILPJM', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  9, 4, '02-APR-2026', 'Mobile Deployment License',
+  3, 1198.77, 0.00, 'INV-4MGX7L5K', 'PO-GOXBRWXSVC', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  10, 4, '26-MAR-2026', 'Security Compliance Module',
+  1, 940.41, 0.00, 'INV-UATCUNSX', 'PO-BTVXEZKDWL', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  11, 4, '12-MAR-2026', 'Analytics & Reporting Suite',
+  8, 611.53, 0.00, 'INV-BY6WZJIF', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  12, 5, '03-MAY-2025', 'Legacy Migration Assessment',
+  4, 2187.16, 0.00, 'INV-QU75ZBS9', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  13, 5, '07-FEB-2022', 'Analytics & Reporting Suite',
+  10, 638.61, 0.00, 'INV-SPSML8WG', 'PO-DAJD9U6RQR', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  14, 5, '23-DEC-2024', 'High Availability Cluster Kit',
+  2, 2089.35, 16.91, 'INV-CMSE6PSQ', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  15, 5, '02-DEC-2022', 'High Availability Cluster Kit',
+  3, 3761.39, 0.00, 'INV-QHV7N5SS', 'PO-EAO0PFAPAN', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  16, 6, '27-FEB-2022', 'IoT Edge Deployment Pack',
+  1, 790.48, 0.00, 'INV-7FGWEBG5', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  17, 6, '27-AUG-2021', 'Security Compliance Module',
+  4, 1803.39, 0.00, 'INV-OJQUDTYG', 'PO-CLEVLSKRW6', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  18, 6, '22-DEC-2021', 'Training Course Bundle',
+  6, 337.66, 12.43, 'INV-GS6SD6B6', 'PO-W9CPIR4QQO', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  19, 6, '24-JUN-2025', 'Analytics & Reporting Suite',
+  2, 753.30, 15.63, 'INV-L5UCZZ8R', 'PO-RWOG9UGQYR', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  20, 6, '16-APR-2023', 'Mobile Deployment License',
+  5, 837.59, 0.00, 'INV-7SZHYGL5', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  21, 7, '18-DEC-2025', 'Support & Maintenance Contract',
+  10, 506.96, 0.00, 'INV-BG8THLHL', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  22, 7, '18-SEP-2023', 'Analytics & Reporting Suite',
+  2, 975.69, 11.10, 'INV-PHLXCLET', 'PO-1FYCCWECRK', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  23, 7, '01-JAN-2026', 'API Integration Pack',
+  4, 326.73, 7.38, 'INV-CTOKBDHZ', 'PO-HJCHI3A5Y6', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  24, 7, '06-FEB-2025', 'Analytics & Reporting Suite',
+  4, 476.40, 0.00, 'INV-PSQDPQAM', 'PO-BPW90GJZC0', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  25, 7, '30-AUG-2023', 'IoT Edge Deployment Pack',
+  6, 711.08, 0.00, 'INV-XL082I4X', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  26, 8, '27-MAR-2026', 'IoT Edge Deployment Pack',
+  10, 851.46, 19.92, 'INV-1EEGCTHG', 'PO-USRO9WZK2P', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  27, 8, '18-MAR-2026', 'Support & Maintenance Contract',
+  4, 784.19, 0.00, 'INV-JRSMEPMF', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  28, 8, '12-MAR-2026', 'Cloud Deployment Add-on',
+  7, 304.19, 0.00, 'INV-KDZHR6YW', 'PO-RTIKK0HWQS', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  29, 8, '11-FEB-2026', 'Professional Services Day Rate',
+  3, 1080.94, 0.00, 'INV-FR9559BN', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  30, 8, '11-FEB-2026', 'Mobile Deployment License',
+  10, 1013.38, 0.00, 'INV-PJR1KOOA', NULL, 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  31, 9, '02-OCT-2025', 'Database Migration Toolkit',
+  3, 771.20, 0.00, 'INV-P970J1NJ', 'PO-XKPWFX3J33', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  32, 9, '12-OCT-2025', 'Developer Seat License',
+  10, 1062.15, 0.00, 'INV-QPOJRFLT', 'PO-IX26HNZEKZ', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  33, 10, '20-JAN-2026', 'Custom Component Library',
+  8, 348.14, 0.00, 'INV-UPFVTYUT', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  34, 10, '23-NOV-2025', 'IoT Edge Deployment Pack',
+  10, 1153.72, 0.00, 'INV-W4ED41ZB', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  35, 11, '18-MAR-2024', 'Mobile Deployment License',
+  5, 1196.93, 0.00, 'INV-E2WQK1U7', 'PO-3DZD6E9GQ4', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  36, 11, '28-OCT-2024', 'Security Compliance Module',
+  2, 1651.31, 0.00, 'INV-DA05RRTT', NULL, 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  37, 11, '22-MAR-2023', 'Enterprise Server License',
+  3, 5036.97, 4.82, 'INV-EYDQ5JHE', 'PO-Z3GLJQXQ5O', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  38, 12, '15-SEP-2025', 'Professional Services Day Rate',
+  10, 1537.75, 0.00, 'INV-FOGBHDMK', 'PO-LKE0HUHXTL', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  39, 12, '28-JUN-2025', 'Mobile Deployment License',
+  10, 962.61, 0.00, 'INV-Y8AUXGMH', 'PO-TNUNPWPUF1', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  40, 13, '07-APR-2026', 'Developer Seat License',
+  2, 664.78, 0.00, 'INV-LVJJX1L1', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  41, 13, '18-MAR-2026', 'Support & Maintenance Contract',
+  5, 303.02, 14.58, 'INV-FQP88BZW', 'PO-ONTIIIVO0L', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  42, 14, '22-OCT-2024', 'Professional Services Day Rate',
+  6, 1040.17, 0.00, 'INV-M6MPFCO5', 'PO-XDHPXSLY0Z', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  43, 16, '15-AUG-2024', 'Training Course Bundle',
+  4, 468.80, 12.09, 'INV-EKIQCWOQ', 'PO-7VTWWR4Z6I', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  44, 16, '06-MAY-2020', 'IoT Edge Deployment Pack',
+  4, 959.98, 0.00, 'INV-FPVHEFXB', 'PO-CHUY4DVCZL', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  45, 16, '24-JUN-2021', 'Cloud Deployment Add-on',
+  6, 486.22, 0.00, 'INV-ILIEWORE', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  46, 18, '10-MAR-2024', 'API Integration Pack',
+  6, 494.19, 0.00, 'INV-IUP8C69O', 'PO-6PPZPNKFF4', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  47, 19, '23-OCT-2025', 'Database Migration Toolkit',
+  7, 772.81, 0.00, 'INV-XAAFJUDA', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  48, 19, '23-AUG-2025', 'Analytics & Reporting Suite',
+  5, 599.18, 0.00, 'INV-1SMHNYKW', 'PO-W3LSC1U6QR', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  49, 19, '30-DEC-2024', 'Training Course Bundle',
+  4, 565.47, 0.00, 'INV-FYN9CP3B', 'PO-GTWNOX0GQV', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  50, 19, '02-APR-2025', 'High Availability Cluster Kit',
+  5, 3643.39, 0.00, 'INV-W3758705', 'PO-U9UKMKNUT7', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  51, 19, '10-MAR-2024', 'Custom Component Library',
+  10, 719.45, 16.04, 'INV-OYGFGFIB', 'PO-K8XXBPRYM2', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  52, 20, '16-FEB-2026', 'Mobile Deployment License',
+  1, 1552.04, 0.00, 'INV-ICT9EU5I', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  53, 20, '07-OCT-2024', 'Cloud Deployment Add-on',
+  2, 353.44, 0.46, 'INV-CKDP8CCO', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  54, 20, '17-SEP-2025', 'Custom Component Library',
+  7, 486.07, 0.00, 'INV-RC04OBVG', 'PO-35NMBOG9VK', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  55, 20, '30-AUG-2025', 'Legacy Migration Assessment',
+  3, 2398.20, 9.25, 'INV-D7VYKGON', 'PO-HLTG7MJ3ZD', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  56, 21, '14-MAR-2025', 'Support & Maintenance Contract',
+  6, 843.85, 0.00, 'INV-OCEX7TDY', 'PO-AD3XGJ7N9B', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  57, 21, '17-JAN-2024', 'Analytics & Reporting Suite',
+  6, 488.93, 0.00, 'INV-0IDJY0RW', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  58, 22, '18-MAR-2026', 'Enterprise Server License',
+  3, 9395.02, 0.00, 'INV-CXQ8RDWT', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  59, 22, '13-JUN-2024', 'Analytics & Reporting Suite',
+  10, 418.56, 3.43, 'INV-ZYDJR420', 'PO-LQ1O1UWONB', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  60, 22, '23-SEP-2024', 'API Integration Pack',
+  7, 464.85, 0.00, 'INV-DO3QOVRR', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  61, 22, '19-MAY-2023', 'Training Course Bundle',
+  8, 207.54, 17.51, 'INV-KXDQBBRU', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  62, 23, '15-MAY-2020', 'Mobile Deployment License',
+  8, 1253.30, 16.67, 'INV-RZSXKRN7', 'PO-JGYEEAOPKZ', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  63, 23, '11-JAN-2025', 'Legacy Migration Assessment',
+  7, 1607.57, 0.00, 'INV-HSGJZLPM', NULL, 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  64, 23, '19-MAR-2023', 'Mobile Deployment License',
+  9, 1756.81, 0.00, 'INV-EGOH0RY1', 'PO-9AKLZVNWPL', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  65, 24, '07-MAR-2026', 'Cloud Deployment Add-on',
+  2, 243.25, 17.01, 'INV-RZSSX8ZW', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  66, 24, '21-FEB-2026', 'Security Compliance Module',
+  5, 777.54, 0.00, 'INV-XCAGFASS', 'PO-VROLJLHCSP', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  67, 24, '16-MAR-2026', 'Legacy Migration Assessment',
+  4, 2489.45, 0.00, 'INV-RAORC1JF', 'PO-ESXO7OQDGE', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  68, 24, '28-MAR-2026', 'IoT Edge Deployment Pack',
+  8, 956.84, 9.88, 'INV-KCZGIKAG', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  69, 24, '15-FEB-2026', 'Security Compliance Module',
+  3, 1433.43, 15.07, 'INV-0TBHYMVF', 'PO-PO1DLJDET5', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  70, 25, '14-SEP-2025', 'Mobile Deployment License',
+  3, 1251.80, 17.30, 'INV-ZUWYBUWW', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  71, 25, '20-AUG-2025', 'Security Compliance Module',
+  10, 1053.81, 0.00, 'INV-1OYDZWAI', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  72, 25, '24-DEC-2025', 'Enterprise Server License',
+  10, 3746.60, 0.00, 'INV-49P4OJYI', 'PO-HAGHGKVXBG', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  73, 25, '09-FEB-2026', 'Mobile Deployment License',
+  6, 1619.82, 0.00, 'INV-G5BJRNCM', 'PO-SZRNDINJZV', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  74, 26, '22-JAN-2026', 'API Integration Pack',
+  3, 622.29, 0.00, 'INV-EBJCBLWU', 'PO-HMZUQTU2YB', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  75, 26, '13-NOV-2025', 'Custom Component Library',
+  4, 729.25, 0.00, 'INV-3HERJJFA', 'PO-YKCI5XUD4C', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  76, 26, '02-MAR-2026', 'API Integration Pack',
+  10, 746.11, 0.00, 'INV-VSSID8T7', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  77, 26, '15-JAN-2026', 'Enterprise Server License',
+  3, 7415.98, 8.15, 'INV-UN9ENDDR', 'PO-HOWTQ68RSF', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  78, 26, '11-DEC-2025', 'Legacy Migration Assessment',
+  3, 1690.09, 0.00, 'INV-NFKVLCSK', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  79, 28, '22-FEB-2026', 'Training Course Bundle',
+  8, 332.35, 0.00, 'INV-JA0I2XMR', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  80, 28, '18-SEP-2025', 'IoT Edge Deployment Pack',
+  8, 1217.93, 0.00, 'INV-BQUG10RB', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  81, 28, '13-FEB-2026', 'Mobile Deployment License',
+  1, 997.13, 0.00, 'INV-CWGMWXV9', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  82, 29, '27-NOV-2023', 'Analytics & Reporting Suite',
+  6, 1082.80, 16.57, 'INV-LAG5DYO5', 'PO-5NKRBO8OPN', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  83, 29, '01-MAR-2024', 'Security Compliance Module',
+  5, 1361.57, 0.00, 'INV-AI5ABIK5', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  84, 29, '04-NOV-2025', 'Database Migration Toolkit',
+  6, 788.60, 6.26, 'INV-3H5Q5JY7', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  85, 30, '21-FEB-2024', 'Analytics & Reporting Suite',
+  9, 550.19, 0.38, 'INV-MCC6VDV5', 'PO-RCK3T9YOF0', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  86, 30, '27-JAN-2022', 'Cloud Deployment Add-on',
+  1, 336.68, 0.00, 'INV-4C3IPNDN', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  87, 30, '14-JUN-2023', 'Support & Maintenance Contract',
+  3, 539.33, 11.03, 'INV-RW9CUG5N', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  88, 30, '07-NOV-2023', 'Professional Services Day Rate',
+  2, 1236.95, 0.00, 'INV-OI4XTLGS', 'PO-R8LPEC1ZZL', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  89, 30, '28-NOV-2024', 'Database Migration Toolkit',
+  4, 621.21, 0.00, 'INV-AEHPPJLL', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  90, 31, '25-SEP-2025', 'Mobile Deployment License',
+  8, 1484.11, 0.00, 'INV-JXGNQCPF', 'PO-5CRBZONTPH', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  91, 31, '28-OCT-2025', 'Custom Component Library',
+  7, 552.00, 0.00, 'INV-JZYEQY5R', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  92, 31, '03-JUL-2025', 'Security Compliance Module',
+  8, 1312.17, 0.00, 'INV-X4WLGYGB', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  93, 33, '21-MAY-2024', 'Mobile Deployment License',
+  5, 1128.18, 16.24, 'INV-ICDRQXOG', 'PO-NNCJKQD9FF', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  94, 33, '16-NOV-2025', 'Enterprise Server License',
+  5, 6943.23, 14.45, 'INV-YFO5VZB6', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  95, 34, '14-DEC-2024', 'Legacy Migration Assessment',
+  2, 1867.48, 14.39, 'INV-AZJI1KJN', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  96, 34, '24-JUL-2025', 'API Integration Pack',
+  4, 403.02, 0.00, 'INV-EQZZMWIN', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  97, 35, '30-DEC-2022', 'Mobile Deployment License',
+  10, 801.07, 0.00, 'INV-CLXLFKCA', NULL, 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  98, 35, '27-FEB-2019', 'Analytics & Reporting Suite',
+  5, 875.13, 0.00, 'INV-SZSNRGIN', 'PO-5MEERAMWP5', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  99, 38, '11-AUG-2024', 'Cloud Deployment Add-on',
+  3, 419.68, 0.00, 'INV-SLU68EN4', 'PO-KLZQ05Y8HE', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  100, 38, '21-DEC-2022', 'Support & Maintenance Contract',
+  10, 778.25, 0.00, 'INV-RNBGIDWC', 'PO-CN1N4VSLRV', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  101, 39, '06-FEB-2026', 'Legacy Migration Assessment',
+  5, 1082.34, 0.00, 'INV-QVZGXOLT', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  102, 39, '29-MAR-2026', 'Enterprise Server License',
+  9, 9906.14, 0.00, 'INV-EBCYTEME', 'PO-0H6RNDWOYU', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  103, 39, '29-DEC-2025', 'Mobile Deployment License',
+  3, 801.38, 0.00, 'INV-V1SIHGKY', 'PO-ZWHAUPCDGY', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  104, 39, '16-FEB-2026', 'Professional Services Day Rate',
+  3, 1225.37, 0.00, 'INV-4K16D8SB', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  105, 40, '22-MAR-2026', 'API Integration Pack',
+  5, 315.44, 0.00, 'INV-C6VTU27L', 'PO-GTOKSPP1EA', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  106, 40, '06-AUG-2024', 'Mobile Deployment License',
+  2, 870.82, 13.47, 'INV-OHG91X1U', 'PO-XYAJBWIJ3U', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  107, 40, '23-NOV-2021', 'Analytics & Reporting Suite',
+  3, 447.79, 2.28, 'INV-SJJQC1BU', 'PO-E5XRSRFHPJ', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  108, 44, '03-DEC-2025', 'Legacy Migration Assessment',
+  7, 1344.90, 0.00, 'INV-ZNLZA0RP', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  109, 44, '26-OCT-2025', 'Support & Maintenance Contract',
+  6, 713.05, 0.00, 'INV-ZO335GK8', 'PO-VPV3APD1CA', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  110, 44, '16-JUL-2025', 'Training Course Bundle',
+  8, 254.45, 0.00, 'INV-KIGQ4GIB', 'PO-NLIKF1BR1M', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  111, 45, '25-MAR-2026', 'IoT Edge Deployment Pack',
+  6, 885.16, 0.00, 'INV-TED4BP2T', 'PO-7IOMZ60AJ6', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  112, 45, '19-MAR-2026', 'IoT Edge Deployment Pack',
+  4, 591.68, 0.00, 'INV-021DI7BU', 'PO-XUNRNB0JGJ', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  113, 45, '14-JAN-2026', 'Developer Seat License',
+  2, 993.72, 14.47, 'INV-3FCFCSLY', NULL, 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  114, 45, '19-FEB-2026', 'IoT Edge Deployment Pack',
+  7, 831.72, 16.81, 'INV-3K3FBKWJ', 'PO-MJQABG1UAY', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  115, 46, '10-MAY-2024', 'Custom Component Library',
+  1, 382.39, 0.00, 'INV-YXFYEOSV', 'PO-BTPV28AEE6', 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  116, 46, '18-OCT-2021', 'Custom Component Library',
+  3, 802.19, 17.64, 'INV-MMCUE5P4', 'PO-LJCKGEGBJ9', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  117, 46, '17-MAY-2025', 'Developer Seat License',
+  7, 1152.18, 0.00, 'INV-PBHASWLH', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  118, 46, '16-NOV-2025', 'Security Compliance Module',
+  6, 827.18, 3.96, 'INV-3MU032OS', 'PO-XFMYAS1GKA', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  119, 46, '16-NOV-2023', 'High Availability Cluster Kit',
+  1, 2200.86, 0.00, 'INV-RLXPIYIK', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  120, 47, '03-OCT-2020', 'Enterprise Server License',
+  1, 5484.07, 0.00, 'INV-H732M57B', NULL, 'DELIVERED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  121, 47, '28-AUG-2021', 'Cloud Deployment Add-on',
+  2, 459.67, 0.00, 'INV-JNR4BBT0', 'PO-U8Z1GEYA7Y', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  122, 47, '30-SEP-2020', 'Security Compliance Module',
+  9, 883.94, 0.00, 'INV-0KZ8OB01', 'PO-HTHC4PJ1SX', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  123, 48, '31-DEC-2024', 'Legacy Migration Assessment',
+  9, 2077.60, 0.00, 'INV-PSUZCCX9', 'PO-V98PKS9VLR', 'CANCELLED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  124, 48, '12-OCT-2022', 'Training Course Bundle',
+  2, 483.97, 0.00, 'INV-KMFEZ7EG', 'PO-U88KJTKZSU', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  125, 48, '15-AUG-2022', 'IoT Edge Deployment Pack',
+  9, 1036.62, 0.00, 'INV-TIQGP4NT', 'PO-GFXKUAZZMI', 'SHIPPED'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  126, 49, '30-MAY-2025', 'Analytics & Reporting Suite',
+  3, 430.31, 0.00, 'INV-RDG6D1KJ', NULL, 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  127, 49, '01-AUG-2024', 'Developer Seat License',
+  1, 1015.77, 1.30, 'INV-RHCHHWLY', 'PO-4SLOMOXIZR', 'PENDING'
+);
+
+INSERT INTO PURCHASE_DETAIL (
+  PURCHASE_ID, CUSTOMER_ID, PURCHASE_DATE, PRODUCT_NAME,
+  QUANTITY, UNIT_PRICE, DISCOUNT_PCT, INVOICE_REF, PO_NUMBER, DELIVERY_STATUS
+) VALUES (
+  128, 50, '26-OCT-2021', 'Analytics & Reporting Suite',
+  6, 801.99, 18.86, 'INV-5OFXZEYU', 'PO-1UYZP2FIFH', 'DELIVERED'
+);
+
+
+COMMIT;
+
+/* End of script — 50 customer(s), 128 purchase record(s) */
